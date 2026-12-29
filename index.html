@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For My Empress • 2026 Wrapped &amp; Blessed 2027 ✨</title>
+  <meta name="description" content="A playful, heartfelt 2026 year-end wrap and blessed 2027 wish made just for my Empress." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="aurora aurora-1"></span>
+    <span class="aurora aurora-2"></span>
+    <span class="aurora aurora-3"></span>
+  </div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Hidden Local Audio + YouTube Fallback Player for Forevermore - Juris -->
+  <audio id="local-audio" preload="auto" loop>
+    <source src="music/forevermore.mp3" type="audio/mpeg" />
+  </audio>
+  <div id="yt-player-shell" class="yt-hidden" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Floating Pop Bubbles Arena (Active when Pop Mode is on) -->
+  <div id="bubble-arena" aria-live="polite"></div>
+
+  <!-- ==================== ACT 0: TEASING ENTRY GATE ==================== -->
+  <section id="entry-gate" class="entry-gate" aria-label="Welcome surprise gate">
+    <div class="gate-card">
+      <div class="gate-badge">FOR MY EMPRESS • 2026 → 2027</div>
+      <div class="gate-preview-stack" aria-hidden="true">
+        <img src="img/Snapchat-546098939.jpg" alt="" class="gate-polaroid p1" />
+        <img src="img/20261028_192929.jpg" alt="" class="gate-polaroid p2" />
+        <img src="img/Snapchat-686848649.jpg" alt="" class="gate-polaroid p3" />
+      </div>
+      <p class="gate-kicker handwritten">Psst… my Empress</p>
+      <h1 class="gate-title">Hold on! Are you ready to unwrap <span class="text-gradient">our 2026</span>?</h1>
+      <p class="gate-subtitle" id="gate-subtitle">
+        Warning: contains extreme cuteness, embarrassing smiles, hidden secrets, and one very grateful boyfriend. 😏
+      </p>
+      <div class="gate-actions">
+        <button id="btn-enter" class="btn btn-primary btn-glow" type="button">
+          <span class="btn-sparkle">✨</span>
+          <span>Yes, Unwrap My Gift!</span>
+        </button>
+        <button id="btn-runaway" class="btn btn-ghost runaway-btn" type="button">
+          Nope, I'm shy
+        </button>
+      </div>
+      <p class="gate-music-note">🎵 Best with sound on — playing <strong>Forevermore · Juris</strong></p>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN EXPERIENCE ==================== -->
+  <div id="main-app" class="main-app is-hidden">
+    <!-- Sticky Top Bar -->
+    <header class="topbar">
+      <a href="#wrap-section" class="brand">
+        <span class="brand-dot"></span>
+        <span>2026 <em class="brand-arrow">→</em> 2027</span>
+      </a>
+
+      <nav class="top-nav" aria-label="Experience sections">
+        <a href="#wrap-section" class="nav-pill active" data-section="wrap-section">Wrap</a>
+        <a href="#game-section" class="nav-pill" data-section="game-section">Surprise Game</a>
+        <a href="#letter-section" class="nav-pill" data-section="letter-section">2027 Letter</a>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="btn-pop-toggle" class="mini-pill pop-pill" type="button" title="Toggle floating surprise bubbles">
+          <span>🫧</span>
+          <span class="hide-xs">Pop Mode</span>
+          <span id="pop-status" class="status-dot on"></span>
+        </button>
+
+        <button id="music-toggle" class="music-pill" type="button" aria-label="Play or pause Forevermore by Juris">
+          <span class="vinyl" id="vinyl-disc" aria-hidden="true">
+            <span class="vinyl-core"></span>
+          </span>
+          <span class="music-meta">
+            <span class="music-title">Forevermore</span>
+            <span class="music-artist" id="music-state-label">Juris • Starting…</span>
+          </span>
+          <span class="eq-bars" id="eq-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================== ACT 1: ANIMATED 2026 WRAPPED ==================== -->
+      <section id="wrap-section" class="section wrap-section">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 01 • ANIMATED REWIND</span>
+          <h2 class="section-title">Our 2026 <span class="text-gradient">Wrapped</span></h2>
+          <p class="section-desc">
+            Every laugh, bouquet, snap, and goofy video — animated just for my Empress. Tap the sides, use arrows, or hunt for the sneaky floating hints!
+          </p>
+        </div>
+
+        <!-- Live Countdown to 2027 -->
+        <div class="countdown-banner" id="countdown-banner" aria-live="polite">
+          <span class="countdown-label">✨ COUNTDOWN TO OUR BLESSED 2027</span>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="cd-unit"><strong id="cd-days">02</strong><span>Days</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit"><strong id="cd-hours">00</strong><span>Hrs</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit"><strong id="cd-mins">00</strong><span>Min</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit"><strong id="cd-secs">00</strong><span>Sec</span></div>
+          </div>
+          <p class="countdown-sub" id="countdown-sub">Almost time to pop the sparkles and claim every goal together, Empress! 🥂</p>
+        </div>
+
+        <div class="wrap-stage" id="wrap-stage" tabindex="0" aria-roledescription="carousel" aria-label="Our 2026 animated wrap story">
+          <!-- Top Story Progress Bars -->
+          <div class="story-progress" id="story-progress" aria-hidden="true"></div>
+
+          <!-- Active Controls Overlay -->
+          <div class="stage-controls-top">
+            <span class="slide-counter" id="slide-counter">01 / 09</span>
+            <div class="stage-actions">
+              <button id="wrap-autoplay-btn" class="icon-chip" type="button" aria-label="Pause auto-advance">
+                <span id="autoplay-icon">❚❚</span>
+                <span class="chip-text" id="autoplay-text">Auto</span>
+              </button>
+              <button id="wrap-fullscreen-surprise" class="icon-chip gold-chip" type="button">
+                <span>🎲</span>
+                <span class="chip-text">Surprise Me!</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Slides Track -->
+          <div class="slides-container" id="slides-container"></div>
+
+          <!-- Prev / Next Arrows -->
+          <button class="stage-nav stage-prev" id="wrap-prev" type="button" aria-label="Previous slide">‹</button>
+          <button class="stage-nav stage-next" id="wrap-next" type="button" aria-label="Next slide">›</button>
+
+          <!-- Mobile Tap Zones -->
+          <div class="tap-zone tap-left" data-dir="-1" aria-hidden="true"></div>
+          <div class="tap-zone tap-right" data-dir="1" aria-hidden="true"></div>
+        </div>
+
+        <div class="wrap-footer-cta">
+          <a href="#game-section" class="btn btn-secondary">
+            <span>Ready to get teased, Empress? Play the Surprise Game</span>
+            <span>↓</span>
+          </a>
+        </div>
+
+        <!-- 2026 Empress Awards Strip -->
+        <div class="awards-wrap">
+          <div class="sub-head">
+            <span class="eyebrow">OFFICIAL 2026 TROPHY SHELF</span>
+            <h3 class="sub-title">The <span class="text-gradient">Empress Awards</span></h3>
+            <p class="sub-desc">Tap any trophy to reveal the exact moment that earned it.</p>
+          </div>
+          <div class="awards-grid" id="awards-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ACT 2: TEASY CLICK-TO-POP GAME ==================== -->
+      <section id="game-section" class="section game-section">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 02 • PLAY TO UNLOCK</span>
+          <h2 class="section-title">Catch the <span class="text-gradient">Hidden Secrets</span></h2>
+          <p class="section-desc">
+            Every sealed card hides a real memory, a cheeky confession, or a video clip. Click to pop them open — and watch out for the flying bubbles! 😉
+          </p>
+        </div>
+
+        <!-- Score & Challenge Bar -->
+        <div class="game-hud">
+          <div class="hud-stats">
+            <div class="hud-stat">
+              <span class="hud-label">Secrets Popped</span>
+              <span class="hud-value"><span id="unlocked-count">0</span> / <span id="total-cards-count">16</span></span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Blush Score</span>
+              <span class="hud-value" id="blush-score">0%</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Rank</span>
+              <span class="hud-value rank-text" id="player-rank">Curious Cutie</span>
+            </div>
+          </div>
+
+          <div class="hud-progress-wrap">
+            <div class="hud-progress-bar">
+              <div class="hud-progress-fill" id="hud-progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="hud-hint" id="hud-hint">Pop 8 cards to officially earn the Golden 2027 Vault!</span>
+          </div>
+
+          <div class="hud-buttons">
+            <button id="btn-random-pop" class="btn btn-primary btn-sm" type="button">
+              <span>🎁</span>
+              <span>Pop a Random Surprise</span>
+            </button>
+            <button id="btn-filter-all" class="filter-chip active" data-filter="all" type="button">All</button>
+            <button id="btn-filter-photos" class="filter-chip" data-filter="photo" type="button">Photos</button>
+            <button id="btn-filter-notes" class="filter-chip" data-filter="note" type="button">Confessions</button>
+            <button id="btn-filter-videos" class="filter-chip" data-filter="video" type="button">Videos</button>
+          </div>
+        </div>
+
+        <!-- Mystery Cards Grid -->
+        <div class="mystery-grid" id="mystery-grid"></div>
+
+        <!-- Teasing Mini Quiz / Truth Meter -->
+        <div class="tease-quiz-card">
+          <div class="quiz-badge">BONUS MINI-GAME • NO LYING ALLOWED</div>
+          <h3 class="quiz-question" id="quiz-question">Quick question: who fell in love harder in 2026?</h3>
+          <div class="quiz-options" id="quiz-options">
+            <button class="btn btn-primary quiz-btn" data-answer="both" type="button">Honestly, we're tied 💖</button>
+            <button class="btn btn-secondary quiz-btn" data-answer="you" type="button">Definitely YOU 😉</button>
+            <button class="btn btn-ghost quiz-btn quiz-dodge" id="quiz-dodge-btn" data-answer="me" type="button">Zero chance it was me</button>
+          </div>
+          <p class="quiz-result" id="quiz-result" aria-live="polite"></p>
+        </div>
+
+        <!-- Full Gallery Strip toggle so she can also browse every single photo cleanly -->
+        <div class="all-memories-wrap">
+          <div class="sub-head">
+            <h3 class="sub-title">Every Single Moment — Our 2026 Film Roll</h3>
+            <p class="sub-desc">Click any photo or video below to pop it open full-screen with its secret caption.</p>
+          </div>
+          <div class="film-roll-grid" id="film-roll-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ACT 3: WAX-SEAL 2027 LETTER & GOALS ==================== -->
+      <section id="letter-section" class="section letter-section">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 03 • FROM MY HEART</span>
+          <h2 class="section-title">Thank You &amp; <span class="text-gradient">Blessed 2027</span></h2>
+          <p class="section-desc" id="vault-subtitle">
+            One last surprise — sealed with love, gratitude, and every dream we're chasing together next year.
+          </p>
+        </div>
+
+        <!-- Sealed Envelope / Unlock Gate -->
+        <div class="envelope-wrapper" id="envelope-wrapper">
+          <div class="envelope-card" id="sealed-envelope">
+            <div class="envelope-glow" aria-hidden="true"></div>
+            <div class="envelope-tag">PRIVATE &amp; CONFIDENTIAL • 2026 → 2027</div>
+            <p class="handwritten envelope-to">To My Dearest Empress,</p>
+            <p class="envelope-teaser" id="envelope-teaser">
+              Break the golden wax seal to read my end-of-year thank you letter and our 2027 blessing.
+            </p>
+            <button id="wax-seal-btn" class="wax-seal" type="button" aria-label="Break the wax seal to open the letter">
+              <span class="seal-inner">
+                <span class="seal-heart">♥</span>
+                <span class="seal-text">TAP TO<br />OPEN</span>
+              </span>
+            </button>
+            <span class="envelope-stamp">POSTMARKED • DEC 2026</span>
+          </div>
+
+          <!-- Revealed Letter -->
+          <article class="love-letter is-hidden" id="love-letter">
+            <div class="letter-paper">
+              <div class="letter-top-row">
+                <span class="letter-date">December 2026 • Heading into 2027</span>
+                <span class="letter-badge">Forevermore</span>
+              </div>
+
+              <div class="letter-hero-photo">
+                <img src="img/Snapchat-546098939.jpg" alt="Us hugging with glowing hearts" />
+                <div class="letter-photo-caption handwritten">My favorite place in the whole world — right next to you.</div>
+              </div>
+
+              <h3 class="letter-salutation handwritten">My Dearest Empress,</h3>
+
+              <div class="letter-body">
+                <p>
+                  As 2026 quietly comes to a close, I couldn't let this year end without pausing and thanking you from the very bottom of my heart — <strong>thank you for being with me all through the year.</strong>
+                </p>
+                <p>
+                  Thank you for the late-night laughs, the random snaps that instantly brighten my day, the warm hugs that calm every storm, your patience on my imperfect days, and the way you make ordinary moments feel like pure magic. Whether we were taking silly photos, celebrating little wins, holding flowers, or just enjoying each other's quiet company, every single memory with you became a highlight I never want to forget.
+                </p>
+                <p>
+                  As we step into <strong>2027</strong>, my deepest prayer and wish is for <strong>you and for us</strong> to walk into a year overflowing with blessings, favor, peace, good health, and unstoppable prosperity. May every door meant for us swing wide open. May every dream you've whispered and every goal we've planned come to life — one joyful milestone at a time.
+                </p>
+                <p>
+                  Whatever 2027 brings, I want you to know you never have to walk through it alone. I'm cheering the loudest for you, praying for you, teasing you endlessly, and loving you <em>forevermore</em>.
+                </p>
+                <p class="letter-signoff">
+                  Here's to us — thriving, growing, glowing, and achieving every goal together in 2027. 🥂✨
+                </p>
+              </div>
+
+              <div class="letter-signature">
+                <span class="handwritten sig-main">Always &amp; Forever Yours,</span>
+                <span class="sig-sub">Your #1 Fan, Chief Tease &amp; Proud Subject of the Empress ❤️</span>
+              </div>
+
+              <div class="royal-decree">
+                <span class="decree-label">📜 P.S. • OFFICIAL 2027 ROYAL DECREE</span>
+                <p>
+                  Effective January 1st, 2027: your boyfriend hereby agrees to supply <strong>bonus surprise bouquets</strong>, <strong>unhurried tight hugs</strong>, <strong>midnight snacks on demand</strong>, and a lifetime subscription to terrible jokes — in exchange for one (1) daily Empress smile. <em>No refunds, no cancellations, forevermore.</em> 😌
+                </p>
+              </div>
+
+              <!-- 2027 Shared Goals & Blessings Cards -->
+              <div class="goals-2027">
+                <h4 class="goals-heading">Our 2027 Blessed Wishes &amp; Goals</h4>
+                <div class="goals-grid" id="goals-grid"></div>
+
+                <!-- Interactive Add Your Own 2027 Wish -->
+                <form id="wish-form" class="wish-form" autocomplete="off">
+                  <input
+                    id="wish-input"
+                    type="text"
+                    maxlength="120"
+                    placeholder="Add a 2027 goal or wish for us to chase together…"
+                    aria-label="Add your 2027 goal or wish"
+                  />
+                  <button class="btn btn-primary btn-sm" type="submit">Add Wish ✨</button>
+                </form>
+                <p class="wish-saved-note" id="wish-saved-note" aria-live="polite"></p>
+              </div>
+
+              <!-- Celebration Actions -->
+              <div class="letter-actions">
+                <button id="btn-fireworks" class="btn btn-primary btn-glow" type="button">
+                  🎆 Send Us 2027 Fireworks &amp; Kisses
+                </button>
+                <button id="btn-replay-wrap" class="btn btn-secondary" type="button">
+                  ↺ Replay Our 2026 Wrap
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Crafted with all my love for my Empress • 2026 → 2027 • Soundtrack: <em>Forevermore — Juris</em></p>
+      <p class="footer-sub">Tip: Save this folder anywhere — add <code>music/forevermore.mp3</code> if you ever want offline playback.</p>
+    </footer>
+  </div>
+
+  <!-- ==================== POP-OUT LIGHTBOX / SECRET MODAL ==================== -->
+  <div id="secret-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card" id="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close popup">×</button>
+      <div class="modal-media" id="modal-media"></div>
+      <div class="modal-content">
+        <span class="modal-eyebrow" id="modal-eyebrow">SECRET UNLOCKED</span>
+        <h3 class="modal-title" id="modal-title">Title</h3>
+        <p class="modal-message" id="modal-message"></p>
+        <p class="modal-tease handwritten" id="modal-tease"></p>
+        <div class="modal-actions">
+          <button id="modal-smile-btn" class="btn btn-primary btn-sm" type="button">
+            <span>😊</span>
+            <span>Yep, I smiled! (+Blush)</span>
+          </button>
+          <button id="modal-next-btn" class="btn btn-secondary btn-sm" type="button">
+            Another Surprise →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
